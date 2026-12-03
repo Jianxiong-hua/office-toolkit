@@ -57,7 +57,8 @@
 - 文件名用 `generateOutputFilename(原文件名, 后缀, 新扩展名)`；下载用 `downloadBlob`（file-saver）。
 - 错误分两类展示：处理失败用 `ErrorAlert`（带重试）；输入/校验类提示用琥珀色内联横幅。
 - 纯函数逻辑放 `src/lib/{image,pdf,color,convert}/*.ts`，页面只做状态与 UI。
-- **GitHub Release 约定（2026-11-22 确认）**：正文只放 `**Full Changelog**: <releases 链接>` 一行（不要功能清单，用户选过 A 而非 B）；标题「浩匣 vX.Y.Z」；附件名用 ASCII `HaoXia-Portable-vX.Y.Z.zip`（中文名在下载时易被转义）；`gh release create` 的 `--target` 必须给分支名 `main`，**短 SHA 会被 GitHub 判 `target_commitish is invalid`（HTTP 422）**；上传前先把中文 zip 复制成 ASCII 文件名，避免「有 Release 没附件」的残局。
+- **打包命名约定（2026-12-03 用户确认，取代旧的中文名「浩匣-便携版-v…」）**：`scripts/pack-portable.ps1` 的输出目录与 zip 统一为 `release/HaoXia-Portable-v<version>/` 与 `release/HaoXia-Portable-v<version>.zip`，例 `HaoXia-Portable-v1.15.0.zip`（**版本号带 v**）；Release 附件与本地包同名，不再需要复制改名。
+- **GitHub Release 约定**：正文只放 `**Full Changelog**: <releases 链接>` 一行（用户选过 A 而非 B）；标题「浩匣 vX.Y.Z」（标题保留 v，仅文件名不带）；`gh release create` 的 `--target` 必须给分支名 `main`，**短 SHA 会被 GitHub 判 `target_commitish is invalid`（HTTP 422）**。
 
 ## 技术要点
 - **react-easy-crop**：`onCropComplete` 给的 `croppedAreaPixels` 是**旋转后外接矩形**（`rotateSize(naturalW, naturalH, rotation)`）坐标系的像素，不是原图坐标系。任意角度旋转必须先「镜像→旋转」绘制到外接矩形 canvas，再按 crop 区域取像素；输出尺寸恒等于 crop.width × crop.height。

@@ -1,7 +1,8 @@
 ﻿#requires -Version 5.1
 # 组装便携版发行包：out -> www + 本地静态服务器 + 启动.bat -> zip
-# 输出目录与 zip 按 office-toolkit/package.json 的 version 命名：
-#   release/浩匣-便携版-v<version>/  和  release/浩匣-便携版-v<version>.zip
+# 输出目录与 zip 按 office-toolkit/package.json 的 version 命名（2026-12-03 用户约定的命名）：
+#   release/HaoXia-Portable-v<version>/  和  release/HaoXia-Portable-v<version>.zip
+#   例：release/HaoXia-Portable-v1.15.0.zip
 # 用法：npm run pack:portable          （使用现有构建产物）
 #       npm run pack:portable -- -Build （先重新构建再打包，post-commit 钩子用这个）
 
@@ -20,7 +21,7 @@ $tplDir    = Join-Path $PSScriptRoot 'portable'
 
 $appVersion = (Get-Content (Join-Path $appDir 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
 if (-not $appVersion) { throw '读不到 office-toolkit/package.json 里的 version' }
-$pkgName   = "浩匣-便携版-v$appVersion"
+$pkgName   = "HaoXia-Portable-v$appVersion"
 $pkgDir    = Join-Path $releaseDir $pkgName
 $zipPath   = Join-Path $releaseDir "$pkgName.zip"
 
