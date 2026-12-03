@@ -16,6 +16,19 @@ interface ChangelogEntry {
 
 const changelog: ChangelogEntry[] = [
   {
+    version: "1.15.0",
+    date: "2026-12",
+    title: "新增「YUV 图查看」工具",
+    changes: [
+      "新增「YUV 图查看」：读取裸 YUV 数据并转换显示，支持单张预览与批量导出 PNG",
+      "支持 I420 / YV12 / NV12 / NV21 / I422 / NV16 / I444 / YUYV / UYVY / Y8 十种 8 bit 格式，文件字节数不符时给出差值提示",
+      "色彩转换可选 BT.601 / BT.709 / BT.2020 矩阵与 full / limited 取值范围，默认 BT.709 + full",
+      "支持行跨度（stride）解析，应对带对齐填充的数据；色度平面行跨度按采样比自动推算",
+      "预览支持缩放与拖动；批量转换显示逐张进度、可随时取消，50 张以内且成品不超过 200 MB 时打包为一个 ZIP，超过时需选择输出目录",
+      "「RAW 图查看」与「YUV 图查看」共用同一套文件列表、预览与批量逻辑（内部重构，原有用法不变）",
+    ],
+  },
+  {
     version: "1.14.0",
     date: "2026-11",
     title: "新增「RAW 图查看」工具",

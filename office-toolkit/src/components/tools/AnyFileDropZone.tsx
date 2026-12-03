@@ -6,15 +6,17 @@ import { FileUp } from "lucide-react";
 /**
  * 任意类型文件的多选/拖入。
  * 通用 FileDropZone 基于 react-dropzone，accept 传空数组时 attr-accept 恒 false（会拒绝所有文件），
- * 这里 raw 文件没有可靠扩展名，只能自研。
+ * 裸数据工具（RAW / YUV）没有可靠扩展名，只能自研。
  */
-export function RawDropZone({
+export function AnyFileDropZone({
   count,
   disabled,
+  hint,
   onFiles,
 }: {
   count?: number;
   disabled?: boolean;
+  hint?: string;
   onFiles: (files: File[]) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -49,7 +51,7 @@ export function RawDropZone({
       <FileUp className="h-7 w-7 text-brand-500" />
       <p className="text-sm font-medium text-gray-900">拖入二进制文件（可多选），或点击选择</p>
       <p className="text-xs text-gray-400">
-        .raw / .bin / 无扩展名均可，不做格式猜测；尺寸与位深需手动指定
+        {hint ?? ".raw / .bin / 无扩展名均可，不做格式猜测；尺寸与格式需手动指定"}
       </p>
       {count !== undefined && count > 0 && (
         <p className="mt-1 font-mono text-xs text-gray-500">已加入 {count} 个文件</p>

@@ -107,6 +107,16 @@ export const tools: ToolMeta[] = [
     icon: "Aperture",
     tags: ["RAW", "Bayer", "去马赛克", "ISP", "PNG"],
   },
+  {
+    id: "design-yuv-viewer",
+    name: "YUV 图查看",
+    description:
+      "查看裸 YUV 数据：I420 / NV12 / YUYV 等 10 种格式，可选 BT.601 / BT.709 / BT.2020 与 full / limited 范围，支持批量导出 PNG",
+    category: "design",
+    path: "/tools/design/yuv-viewer/",
+    icon: "ScanEye",
+    tags: ["YUV", "NV12", "I420", "BT.709", "PNG"],
+  },
 
   // --- PDF 工具 ---
   {
