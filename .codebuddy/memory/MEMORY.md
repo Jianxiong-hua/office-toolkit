@@ -94,6 +94,7 @@
 - `2026-12-03.md`——新增「YUV 图查看」（10 种 8bit 格式、BT.601/709/2020 × full/limited、stride 支持）；把 RAW 页 800 行的列表/预览/批量抽成 `FrameBatchView` 共享组件（重构踩坑：convert 要回宽高、参数变化不能自动重算预览、单张主按钮必须出预览）；设计文档 `office-toolkit/docs/yuv-viewer-design.md`
 - `2026-11-22.md`——新增「进制与浮点转换」工具（位模式统一 BigInt、IEEE754 分解、位视图翻转/移位、字节序按钮按输入使能与默认大端）；新增「RAW 图查看」工具（裸像素 Bayer 解析、MH-C 去马赛克、DN 域插值后量化、预览缩放、批量内存 ZIP / 超阈值选目录）；设计文档 `office-toolkit/docs/hex-convert-design.md`、`raw-viewer-design.md`
 - `2026-11-21.md`——便携版打包工具链：`npm run pack:portable`（static-web-server 单 exe + sws.toml + COOP/COEP）、按版本号命名发行目录、剔除调试页、随包附第三方 LICENSE；husky 首次真正启用 + post-commit 自动打包；修正包名品牌残留；out 静态导出不能 file:// 双击打开；gh 认证走 `GH_TOKEN` 环境变量
+- `2026-12-13.md`——新增「图片分析器」（直方图 / 区域平均色 / 线剖面）：直方图改柱状图 + 通道复选框、SVG 图表、`preserveAspectRatio="none"` 下文字变形故读数用 HTML 浮层、跟随选区、CDP 驱动真实页面与 cv2 逐 bin 比对的验证手法；**「B 通道数据异常」实为亮度灰线把蓝线盖住**
 
 ## 视频工具技术要点（2026-10-18）
 - 转换内核 `src/lib/video/ffmpeg.ts`：wasm 核心走 unpkg CDN（`toBlobURL`，约 30MB），不入库；**不要传 `classWorkerURL`**——ESM worker 的相对导入只有 webpack 打包才能解析（blob URL 会断），实测打包为独立 chunk 正常

@@ -69,6 +69,15 @@ export const tools: ToolMeta[] = [
     featured: true,
   },
   {
+    id: "image-analyzer",
+    name: "图片分析器",
+    description: "直方图、区域颜色均值、线剖面三合一，全部本地计算不上传",
+    category: "image",
+    path: "/tools/image/analyzer/",
+    icon: "ChartColumn",
+    tags: ["直方图", "像素分析", "颜色平均值", "线剖面", "Lab", "HSV"],
+  },
+  {
     id: "image-picker",
     name: "取色器",
     description: "从图片、屏幕或调色板取色，左右双区对比 HEX / RGB / HSL / HSV",

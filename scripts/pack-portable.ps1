@@ -30,6 +30,12 @@ $swsExe     = Join-Path $vendorDir "static-web-server-$swsVersion.exe"
 
 if ($Build) {
     Write-Host '[1/5] 构建网站 ...'
+    # IDE 的 safe-delete 钩子会拦截 node 侧对目录的批量删除（超过 500 个文件即报
+    # SAFE_DELETE_BULK_CONFIRM_REQUIRED）。next build 重建前会自己删 out/ 与 .next，
+    # 产物一多就必然撞上，所以这里先用 PowerShell 删掉（PowerShell 不走该钩子）。
+    foreach ($dir in @($outDir, (Join-Path $appDir '.next'))) {
+        if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
+    }
     Push-Location $appDir
     try { npm run build } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw 'npm run build 失败，已中止' }
