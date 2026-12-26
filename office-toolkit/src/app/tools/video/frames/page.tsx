@@ -86,6 +86,8 @@ export default function VideoToFramesPage() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [meta, setMeta] = useState<VideoMeta | null>(null);
+  /** 预览 <video> 无法解码该编码（如 H.265/HEVC）时给出提示，不影响转换 */
+  const [previewUnsupported, setPreviewUnsupported] = useState(false);
   /** 快路径的帧统计（null = 该文件走兼容路径） */
   const [fastInfo, setFastInfo] = useState<FastVideoInfo | null>(null);
   /** 浏览器是否支持目录写入（放到 effect 里判断，避免静态导出的 hydration 不一致） */
@@ -161,6 +163,7 @@ export default function VideoToFramesPage() {
       setError("文件超过 4GB，浏览器内无法处理，请先压缩或裁剪");
       return;
     }
+    setPreviewUnsupported(false);
     setError(null);
     setResult(null);
     setStatus("idle");
@@ -512,7 +515,19 @@ export default function VideoToFramesPage() {
                 src={previewUrl ?? undefined}
                 controls
                 className="w-full rounded-lg bg-black max-h-80"
+                onError={() => setPreviewUnsupported(true)}
+                onLoadedMetadata={(e) => {
+                  const v = e.currentTarget;
+                  if (v.videoWidth === 0 || v.videoHeight === 0) {
+                    setPreviewUnsupported(true);
+                  }
+                }}
               />
+              {previewUnsupported && (
+                <p className="text-xs text-amber-600">
+                  浏览器无法预览该视频编码（常见于 H.265/HEVC），不影响转换，可直接开始
+                </p>
+              )}
               <div className="text-xs text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
                 <span className="truncate max-w-full">{file.name}</span>
                 <span>{formatFileSize(file.size)}</span>

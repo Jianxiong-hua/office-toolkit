@@ -58,6 +58,8 @@ export default function VideoFastCompressPage() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [meta, setMeta] = useState<VideoMeta | null>(null);
+  /** 预览 <video> 无法解码该编码（如 H.265/HEVC）时给出提示，不影响转换 */
+  const [previewUnsupported, setPreviewUnsupported] = useState(false);
 
   const [options, setOptions] = useState<VideoFastCompressOptions>({
     quality: "standard",
@@ -95,6 +97,7 @@ export default function VideoFastCompressPage() {
   }, [resultUrl]);
 
   const handleFile = useCallback(async (f: File) => {
+    setPreviewUnsupported(false);
     setError(null);
     setErrorDetail(null);
     setResult(null);
@@ -268,7 +271,19 @@ export default function VideoFastCompressPage() {
                 src={previewUrl ?? undefined}
                 controls
                 className="w-full rounded-lg bg-black max-h-80"
+                onError={() => setPreviewUnsupported(true)}
+                onLoadedMetadata={(e) => {
+                  const v = e.currentTarget;
+                  if (v.videoWidth === 0 || v.videoHeight === 0) {
+                    setPreviewUnsupported(true);
+                  }
+                }}
               />
+              {previewUnsupported && (
+                <p className="text-xs text-amber-600">
+                  浏览器无法预览该视频编码（常见于 H.265/HEVC），不影响转换，可直接开始
+                </p>
+              )}
               <div className="text-xs text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
                 <span className="truncate max-w-full">{file.name}</span>
                 <span>{formatFileSize(file.size)}</span>
